@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remonty Renowa — Pracownia Remontowa | Lublin i okolice</title>
+<meta name="description" content="Remonty Renowa — remonty mieszkań, domów i łazienek w Lublinie. Wycena w 48h, gwarancja na piśmie, harmonogram pod kontrolą.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;
+  --bg-2:#F4F3F0;
+  --card:#FFFFFF;
+  --ink:#1A1B19;
+  --ink-soft:rgba(26,27,25,0.62);
+  --ink-faint:rgba(26,27,25,0.40);
+  --copper:#B5652E;
+  --copper-deep:#8E4E22;
+  --stone:#5B5A54;
+  --line:rgba(26,27,25,0.10);
+}
+*{-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;}
+.font-display{font-family:'IBM Plex Sans',sans-serif;letter-spacing:-0.01em;}
+.font-mono{font-family:'JetBrains Mono',monospace;}
+.hero-title{font-family:'Chakra Petch',sans-serif;}
+
+/* ===== HERO: camera dolly-in then settle ===== */
+.hero-wrap{ position:relative; height:88vh; min-height:560px; overflow:hidden; background:#15140F; }
+.hero-img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  transform: scale(1.32) translateY(2%);
+  filter: saturate(0.96) brightness(0.94);
+  animation: heroDolly 2.6s cubic-bezier(0.22,0.61,0.16,1) forwards;
+}
+@keyframes heroDolly{
+  0%   { transform: scale(1.32) translateY(2%); }
+  70%  { transform: scale(1.015) translateY(0%); }
+  100% { transform: scale(1) translateY(0%); }
+}
+.hero-overlay{
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(21,20,15,0.20) 0%, rgba(21,20,15,0.55) 62%, rgba(21,20,15,0.92) 100%);
+}
+.hero-content{
+  opacity:0; transform: translateY(14px);
+  animation: heroIn 0.9s ease forwards;
+  animation-delay: 1.65s;
+}
+@keyframes heroIn{ to{ opacity:1; transform:translateY(0); } }
+
+@media (prefers-reduced-motion: reduce){
+  .hero-img{ animation:none; transform:scale(1); }
+  .hero-content{ animation:none; opacity:1; transform:none; }
+}
+
+.nav-glass{
+  background:rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-link{ position:relative; padding-bottom:4px; transition: color .2s ease; }
+.nav-link:hover{ color:var(--copper-deep); }
+.nav-link::after{
+  content:''; position:absolute; left:0; right:100%; bottom:0; height:2px;
+  background:var(--copper); transition: right .25s ease;
+}
+.nav-link.active{ color:var(--copper-deep); }
+.nav-link.active::after{ right:0; }
+
+.mobile-menu{
+  max-height:0;
+  overflow:hidden;
+  transition: max-height .3s ease;
+}
+.mobile-menu.is-open{ max-height:400px; }
+.mobile-menu-link{ display:block; padding:12px 0; border-bottom:1px solid var(--line); }
+.mobile-menu-link:last-child{ border-bottom:none; }
+
+.btn-primary{
+  background:var(--copper);
+  color:#FFF8F2;
+  transition: transform .2s ease, background .2s ease;
+}
+.btn-primary:hover{ background:var(--copper-deep); transform: translateY(-2px); }
+.btn-primary:active{ transform:translateY(0); }
+
+.btn-ghost-on-dark{
+  border:1.5px solid rgba(255,255,255,0.55);
+  color:#fff;
+  backdrop-filter: blur(4px);
+  transition: background .2s ease, transform .2s ease, border-color .2s ease;
+}
+.btn-ghost-on-dark:hover{ background: rgba(255,255,255,0.12); border-color:#fff; transform:translateY(-2px); }
+
+.btn-ghost{
+  border:1.5px solid var(--line);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.btn-ghost:hover{ border-color: var(--copper); transform:translateY(-2px); }
+
+.badge-dark{
+  background: rgba(21,20,15,0.45);
+  border:1px solid rgba(255,255,255,0.25);
+  color:#fff;
+  backdrop-filter: blur(6px);
+}
+
+/* service tile — real photo, not icon */
+.service-tile{
+  position:relative;
+  border-radius: 1rem;
+  overflow:hidden;
+  aspect-ratio: 4/3;
+  transition: transform .3s ease;
+}
+.service-tile:hover{ transform: translateY(-4px); }
+.service-tile img{ width:100%; height:100%; object-fit:cover; transition: transform .5s ease; }
+.service-tile:hover img{ transform: scale(1.06); }
+.service-tile .tile-label{
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(26,27,25,0) 45%, rgba(26,27,25,0.82) 100%);
+  display:flex; align-items:flex-end; padding:18px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  cursor:pointer;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.card:hover{ transform: translateY(-4px); box-shadow: 0 18px 32px -22px rgba(26,27,25,0.25); border-color: rgba(181,101,46,0.35); }
+
+.card-cta{
+  color: var(--copper-deep);
+  opacity:0;
+  transition: opacity .2s ease;
+}
+.card:hover .card-cta{ opacity:1; }
+
+.review-card{ background:var(--bg-2); border:1px solid var(--line); }
+.stars{ color:var(--copper); letter-spacing:2px; }
+
+.counter-band{ background: var(--ink); color: #F4F3F0; }
+.counter-col{ position:relative; display:flex; flex-direction:column; justify-content:center; }
+@media (min-width:768px){
+  .counter-col:not(:last-child){
+    border-right: 1px solid rgba(244,243,240,0.15);
+  }
+}
+
+.field{
+  background:#fff;
+  border:1.5px solid var(--line);
+  transition: border-color .2s ease;
+}
+.field:focus{ outline:none; border-color: var(--copper); }
+.field::placeholder{ color: var(--ink-faint); }
+
+.reveal{ opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease; }
+.reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+/* mobile: horizontal scroll carousel, desktop: normal grid */
+.h-scroll{
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  margin:0 -1.5rem;
+  padding:0.25rem 1.5rem 0.75rem;
+}
+.h-scroll::-webkit-scrollbar{ display:none; }
+.h-scroll > *{ flex:0 0 80%; max-width:320px; scroll-snap-align:start; }
+@media (min-width:640px){
+  .h-scroll{ overflow-x:visible; scroll-snap-type:none; margin:0; padding:0; }
+  .h-scroll > *{ flex:initial; max-width:none; }
+}
+
+.scroll-hint{
+  background:none;
+  border:1px solid var(--line);
+  color:var(--copper-deep);
+  font-size:1.1rem;
+  line-height:1;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.scroll-hint:hover{ border-color:var(--copper); background:rgba(181,101,46,0.08); }
+.scroll-hint:active{ transform:translateY(1px); }
+
+.realiz-img{ aspect-ratio: 4/3; object-fit:cover; width:100%; }
+
+.step-num{
+  font-family:'IBM Plex Sans',sans-serif;
+  color: var(--copper-deep); /* WCAG AA compliant */
+  border-bottom: 2px solid var(--copper);
+  display:inline-block;
+}
+
+/* technical override: sharp corners everywhere except pill badges */
+.realiz-img, .hero-img, #o-nas img,
+.card, .review-card, .field, form.card,
+[class*="rounded-2xl"], [class*="rounded-xl"], [class*="rounded-lg"], [class*="rounded-md"]{
+  border-radius: 2px !important;
+}
+
+/* ===== HERO: technical HUD overlay ===== */
+.hud-corner{
+  position:absolute; width:26px; height:26px;
+  border-color: rgba(255,255,255,0.55);
+  opacity:0; animation: hudIn 0.6s ease forwards; animation-delay: 1.9s;
+}
+.hud-tl{ top:88px; left:24px; border-top:1.5px solid; border-left:1.5px solid; }
+.hud-tr{ top:88px; right:24px; border-top:1.5px solid; border-right:1.5px solid; }
+.hud-bl{ bottom:24px; left:24px; border-bottom:1.5px solid; border-left:1.5px solid; }
+.hud-br{ bottom:24px; right:24px; border-bottom:1.5px solid; border-right:1.5px solid; }
+@keyframes hudIn{ to{ opacity:1; } }
+
+.hud-readout{
+  position:absolute; top:108px; right:48px;
+  opacity:0; animation: hudIn 0.6s ease forwards; animation-delay: 2.1s;
+  text-align:right; color: rgba(255,255,255,0.75); font-size:11px; line-height:1.6;
+}
+.hud-readout .accent{ color: var(--copper); }
+
+.hud-coords{
+  position:absolute; bottom:46px; left:48px;
+  opacity:0; animation: hudIn 0.6s ease forwards; animation-delay: 2.2s;
+  color: rgba(255,255,255,0.55); font-size:11px; letter-spacing:0.04em;
+}
+
+.hud-scanline{
+  position:absolute; left:0; right:0; height:1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(181,101,46,0.9) 50%, transparent 100%);
+  top:0; opacity:0;
+  animation: scanMove 2.6s cubic-bezier(0.22,0.61,0.16,1) forwards;
+}
+@keyframes scanMove{
+  0%   { top:0%;   opacity:0; }
+  8%   { opacity:0.9; }
+  92%  { opacity:0.6; }
+  100% { top:100%; opacity:0; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .hud-corner, .hud-readout, .hud-coords{ animation:none; opacity:1; }
+  .hud-scanline{ display:none; }
+}
+@media (max-width: 768px){
+  .hud-readout, .hud-coords{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});" class="flex items-center gap-x-2.5 min-w-0 shrink mr-3">
+      <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background:var(--ink); color:#fff;">
+        <i class="fa-solid fa-compass-drafting text-sm"></i>
+      </div>
+      <span class="hero-title font-bold text-lg tracking-tight truncate">Remonty Renowa</span>
+    </a>
+    <div class="hidden md:flex items-center gap-x-8 text-sm font-medium" style="color: var(--ink-soft);">
+      <a href="#uslugi" class="nav-link">Usługi</a>
+      <a href="#realizacje" class="nav-link">Realizacje</a>
+      <a href="#opinie" class="nav-link">Opinie</a>
+      <a href="#o-nas" class="nav-link">O nas</a>
+      <a href="#kontakt" class="nav-link">Kontakt</a>
+    </div>
+    <div class="flex items-center gap-x-3 shrink-0">
+      <a href="tel:+48814005060" class="btn-primary w-10 h-10 sm:w-auto sm:px-5 sm:py-2.5 rounded-lg font-display font-semibold text-sm flex items-center justify-center gap-x-2">
+        <i class="fa-solid fa-phone text-xs"></i> <span class="hidden sm:inline">81 400 50 60</span>
+      </a>
+      <button type="button" id="mobile-menu-toggle" class="md:hidden w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background:var(--ink); color:#fff;" aria-expanded="false" aria-controls="mobile-menu" aria-label="Otwórz menu">
+        <i class="fa-solid fa-bars" id="mobile-menu-icon"></i>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="mobile-menu md:hidden" style="border-top:1px solid var(--line);">
+    <div class="px-6 text-sm font-medium" style="color: var(--ink-soft);">
+      <a href="#uslugi" class="nav-link mobile-menu-link">Usługi</a>
+      <a href="#realizacje" class="nav-link mobile-menu-link">Realizacje</a>
+      <a href="#opinie" class="nav-link mobile-menu-link">Opinie</a>
+      <a href="#o-nas" class="nav-link mobile-menu-link">O nas</a>
+      <a href="#kontakt" class="nav-link mobile-menu-link">Kontakt</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero: camera dolly-in + technical HUD -->
+<div class="hero-wrap">
+  <img src="img/hero-narzedzia.webp" alt="Narzędzia pomiarowe i wykończeniowe w jasnym, wykańczanym wnętrzu" class="hero-img">
+  <div class="hero-overlay"></div>
+  <div class="hud-scanline"></div>
+  <div class="hud-corner hud-tl"></div>
+  <div class="hud-corner hud-tr"></div>
+  <div class="hud-corner hud-bl"></div>
+  <div class="hud-corner hud-br"></div>
+  <div class="hud-readout font-mono">
+    LASER · AKTYWNY<br>
+    ODCH.: <span class="accent">0,0 MM</span> / M<br>
+    PROJEKT: 04 / 06
+  </div>
+  <div class="hud-coords font-mono">51.2465° N · 22.5684° E — LUBLIN</div>
+  <div class="relative h-full max-w-6xl mx-auto px-6 flex items-end pb-16">
+    <div class="hero-content max-w-2xl">
+      <span class="badge-dark inline-flex items-center gap-x-2 px-3.5 py-1.5 rounded-full text-xs font-medium mb-6 font-mono">
+        <i class="fa-solid fa-location-dot"></i> LUBLIN · ŚWIDNIK · LUBARTÓW
+      </span>
+      <h1 class="hero-title text-5xl md:text-[3.3rem] font-extrabold tracking-tight leading-[1.06] text-white mb-5">
+        Solidny remont.<br>Bez przesuwanych terminów.
+      </h1>
+      <p class="text-lg max-w-lg mb-8" style="color: rgba(255,255,255,0.82);">
+        Wycena pisemna w 48 godzin, umowa z jasnym harmonogramem i cotygodniowy raport z postępu prac.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#kontakt" class="btn-primary px-7 py-3.5 rounded-lg font-display font-semibold flex items-center gap-x-2">
+          Zamów bezpłatną wycenę <i class="fa-solid fa-arrow-right text-sm"></i>
+        </a>
+        <a href="#realizacje" class="btn-ghost-on-dark px-7 py-3.5 rounded-lg font-medium">Zobacz realizacje</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Usługi — kafelki ze zdjęciem -->
+<div id="uslugi" class="max-w-6xl mx-auto px-6 py-20">
+  <div class="reveal mb-12 flex items-end justify-between gap-4">
+    <div class="max-w-xl">
+      <span class="font-display font-semibold text-sm" style="color:var(--copper-deep);">Co robimy</span>
+      <h2 class="font-display text-4xl font-bold tracking-tight mt-2">Zakres usług</h2>
+    </div>
+    <div class="flex sm:hidden items-center gap-x-2 shrink-0">
+      <button type="button" class="scroll-hint hero-title w-9 h-9 rounded-full flex items-center justify-center" data-scroll-dir="-1" data-scroll-target="uslugi-scroll" aria-label="Poprzednia usługa">←</button>
+      <button type="button" class="scroll-hint hero-title w-9 h-9 rounded-full flex items-center justify-center" data-scroll-dir="1" data-scroll-target="uslugi-scroll" aria-label="Następna usługa">→</button>
+    </div>
+  </div>
+  <div id="uslugi-scroll" class="h-scroll sm:grid sm:grid-cols-2 md:grid-cols-3 gap-5">
+    <a href="#kontakt" class="card reveal p-7 rounded-2xl block">
+      <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-5" style="background:rgba(181,101,46,0.14); color:var(--copper-deep);"><i class="fa-solid fa-house-chimney text-2xl"></i></div>
+      <h3 class="font-display font-semibold text-lg mb-2">Remonty kompleksowe</h3>
+      <p class="text-sm" style="color:var(--ink-soft);">Mieszkania, domy i lokale usługowe — od stanu deweloperskiego po klucz w ręku, z jednym koordynatorem prac.</p>
+      <p class="card-cta text-xs font-semibold mt-3">→ Zapytaj o wycenę</p>
+    </a>
+    <a href="#kontakt" class="card reveal p-7 rounded-2xl block">
+      <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-5" style="background:rgba(181,101,46,0.14); color:var(--copper-deep);"><i class="fa-solid fa-shower text-2xl"></i></div>
+      <h3 class="font-display font-semibold text-lg mb-2">Łazienki i kuchnie</h3>
+      <p class="text-sm" style="color:var(--ink-soft);">Hydraulika, glazura, zabudowy meblowe — pomiar, projekt i montaż realizowane przez jedną ekipę.</p>
+      <p class="card-cta text-xs font-semibold mt-3">→ Zapytaj o wycenę</p>
+    </a>
+    <a href="#kontakt" class="card reveal p-7 rounded-2xl block">
+      <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-5" style="background:rgba(181,101,46,0.14); color:var(--copper-deep);"><i class="fa-solid fa-trowel text-2xl"></i></div>
+      <h3 class="font-display font-semibold text-lg mb-2">Gładzie, malowanie, podłogi</h3>
+      <p class="text-sm" style="color:var(--ink-soft);">Tynki gipsowe, malowanie, panele i deska barlinecka — wykończenia, które wytrzymują codzienność.</p>
+      <p class="card-cta text-xs font-semibold mt-3">→ Zapytaj o wycenę</p>
+    </a>
+    <a href="#kontakt" class="card reveal p-7 rounded-2xl block">
+      <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-5" style="background:rgba(181,101,46,0.14); color:var(--copper-deep);"><i class="fa-solid fa-plug text-2xl"></i></div>
+      <h3 class="font-display font-semibold text-lg mb-2">Instalacje elektryczne</h3>
+      <p class="text-sm" style="color:var(--ink-soft);">Wymiana instalacji, rozdzielnice, oświetlenie — prace zgodne z normami, z protokołem odbioru.</p>
+      <p class="card-cta text-xs font-semibold mt-3">→ Zapytaj o wycenę</p>
+    </a>
+    <a href="#kontakt" class="card reveal p-7 rounded-2xl block">
+      <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-5" style="background:rgba(181,101,46,0.14); color:var(--copper-deep);"><i class="fa-solid fa-wrench text-2xl"></i></div>
+      <h3 class="font-display font-semibold text-lg mb-2">Naprawy i awarie</h3>
+      <p class="text-sm" style="color:var(--ink-soft);">Cieknący kran, pęknięta fuga, drzwi, które nie domykają — szybka interwencja bez czekania tygodniami.</p>
+      <p class="card-cta text-xs font-semibold mt-3">→ Zapytaj o wycenę</p>
+    </a>
+    <a href="#kontakt" class="card reveal p-7 rounded-2xl block">
+      <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-5" style="background:rgba(181,101,46,0.14); color:var(--copper-deep);"><i class="fa-solid fa-building-shield text-2xl"></i></div>
+      <h3 class="font-display font-semibold text-lg mb-2">Balkony i elewacje</h3>
+      <p class="text-sm" style="color:var(--ink-soft);">Hydroizolacja, docieplenia, malowanie elewacji — prace zewnętrzne z gwarancją na szczelność.</p>
+      <p class="card-cta text-xs font-semibold mt-3">→ Zapytaj o wycenę</p>
+    </a>
+  </div>
+</div>
+
+<!-- Realizacje -->
+<div id="realizacje" class="py-20" style="background: var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal mb-12 max-w-xl">
+      <span class="font-display font-semibold text-sm" style="color:var(--copper-deep);">Portfolio</span>
+      <h2 class="font-display text-4xl font-bold tracking-tight mt-2">Ostatnie realizacje</h2>
+      <p class="mt-3 text-sm" style="color:var(--ink-soft);">Wybrane projekty z ostatniego roku — pełne galerie przed/po wysyłamy na życzenie.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
+      <div class="card reveal rounded-2xl overflow-hidden">
+        <img src="img/realizacja-lazienka-czechow.webp" alt="Remont łazienki, Lublin Czechów" class="realiz-img" loading="lazy" width="480" height="360">
+        <div class="p-5 pt-4">
+          <div class="flex justify-between items-center mb-1">
+            <h3 class="font-display font-semibold text-base">Łazienka, Czechów</h3>
+            <span class="text-xs font-semibold" style="color:var(--copper-deep);">12 dni</span>
+          </div>
+          <p class="text-xs" style="color:var(--ink-faint);">6 m² · pełna wymiana instalacji i glazury</p>
+        </div>
+      </div>
+      <div class="card reveal rounded-2xl overflow-hidden">
+        <img src="img/realizacja-kuchnia-swidnik.webp" alt="Remont kuchni, Świdnik" class="realiz-img" loading="lazy" width="480" height="360">
+        <div class="p-5 pt-4">
+          <div class="flex justify-between items-center mb-1">
+            <h3 class="font-display font-semibold text-base">Kuchnia, Świdnik</h3>
+            <span class="text-xs font-semibold" style="color:var(--copper-deep);">9 dni</span>
+          </div>
+          <p class="text-xs" style="color:var(--ink-faint);">14 m² · zabudowa meblowa i hydraulika</p>
+        </div>
+      </div>
+      <div class="card reveal rounded-2xl overflow-hidden">
+        <img src="img/realizacja-mieszkanie-wieniawa.webp" alt="Wykończenie mieszkania pod klucz, Lublin Wieniawa" class="realiz-img" loading="lazy" width="480" height="360">
+        <div class="p-5 pt-4">
+          <div class="flex justify-between items-center mb-1">
+            <h3 class="font-display font-semibold text-base">Mieszkanie, Wieniawa</h3>
+            <span class="text-xs font-semibold" style="color:var(--copper-deep);">5 tyg.</span>
+          </div>
+          <p class="text-xs" style="color:var(--ink-faint);">52 m² · stan deweloperski → pod klucz</p>
+        </div>
+      </div>
+      <div class="card reveal rounded-2xl overflow-hidden">
+        <img src="img/realizacja-elewacja-lubartow.webp" alt="Docieplenie i elewacja domu, Lubartów" class="realiz-img" loading="lazy" width="480" height="360">
+        <div class="p-5 pt-4">
+          <div class="flex justify-between items-center mb-1">
+            <h3 class="font-display font-semibold text-base">Elewacja domu, Lubartów</h3>
+            <span class="text-xs font-semibold" style="color:var(--copper-deep);">3 tyg.</span>
+          </div>
+          <p class="text-xs" style="color:var(--ink-faint);">140 m² · docieplenie i malowanie</p>
+        </div>
+      </div>
+      <div class="card reveal rounded-2xl overflow-hidden">
+        <img src="img/realizacja-podlogi-slawin.webp" alt="Remont podłóg i gładzie, Lublin Sławin" class="realiz-img" loading="lazy" width="480" height="360">
+        <div class="p-5 pt-4">
+          <div class="flex justify-between items-center mb-1">
+            <h3 class="font-display font-semibold text-base">Podłogi, Sławin</h3>
+            <span class="text-xs font-semibold" style="color:var(--copper-deep);">7 dni</span>
+          </div>
+          <p class="text-xs" style="color:var(--ink-faint);">68 m² · gładzie, panele, malowanie</p>
+        </div>
+      </div>
+      <div class="card reveal rounded-2xl overflow-hidden">
+        <img src="img/realizacja-lokal-centrum.webp" alt="Remont biura, Lublin Centrum" class="realiz-img" loading="lazy" width="480" height="360">
+        <div class="p-5 pt-4">
+          <div class="flex justify-between items-center mb-1">
+            <h3 class="font-display font-semibold text-base">Lokal usługowy, Centrum</h3>
+            <span class="text-xs font-semibold" style="color:var(--copper-deep);">4 tyg.</span>
+          </div>
+          <p class="text-xs" style="color:var(--ink-faint);">85 m² · instalacje, podłogi, malowanie</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Opinie -->
+<div id="opinie" class="max-w-6xl mx-auto px-6 py-20">
+  <div class="reveal mb-12 flex items-end justify-between gap-4">
+    <div class="max-w-xl">
+      <span class="font-display font-semibold text-sm" style="color:var(--copper-deep);">Mówią klienci</span>
+      <h2 class="font-display text-4xl font-bold tracking-tight mt-2">Opinie z Google</h2>
+    </div>
+    <div class="flex sm:hidden items-center gap-x-2 shrink-0">
+      <button type="button" class="scroll-hint hero-title w-9 h-9 rounded-full flex items-center justify-center" data-scroll-dir="-1" data-scroll-target="opinie-scroll" aria-label="Poprzednia opinia">←</button>
+      <button type="button" class="scroll-hint hero-title w-9 h-9 rounded-full flex items-center justify-center" data-scroll-dir="1" data-scroll-target="opinie-scroll" aria-label="Następna opinia">→</button>
+    </div>
+  </div>
+  <div id="opinie-scroll" class="h-scroll sm:grid md:grid-cols-3 gap-5">
+    <div class="review-card reveal p-6 rounded-2xl">
+      <div class="stars text-sm mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+      <p class="text-sm mb-4" style="color:var(--ink-soft);">Ekipa trzymała się harmonogramu dzień po dniu, a cotygodniowy raport dał nam realny podgląd postępów bez ciągłego dzwonienia.</p>
+      <p class="text-xs font-semibold">Agnieszka W. <span class="font-normal" style="color:var(--ink-faint);">— remont łazienki, Czechów</span></p>
+    </div>
+    <div class="review-card reveal p-6 rounded-2xl">
+      <div class="stars text-sm mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+      <p class="text-sm mb-4" style="color:var(--ink-soft);">Wycena zgadzała się z fakturą co do złotówki, żadnych dopłat na koniec. To rzadkość w tej branży.</p>
+      <p class="text-xs font-semibold">Marek T. <span class="font-normal" style="color:var(--ink-faint);">— mieszkanie pod klucz, Wieniawa</span></p>
+    </div>
+    <div class="review-card reveal p-6 rounded-2xl">
+      <div class="stars text-sm mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+      <p class="text-sm mb-4" style="color:var(--ink-soft);">Drobne opóźnienie przez dostawę glazury, ale ekipa od razu zaktualizowała harmonogram i dotrzymała nowego terminu.</p>
+      <p class="text-xs font-semibold">Joanna K. <span class="font-normal" style="color:var(--ink-faint);">— kuchnia, Świdnik</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- Liczniki -->
+<div class="counter-band py-14">
+  <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div class="reveal counter-col">
+      <div class="font-display font-mono text-4xl font-extrabold"><span class="counter" data-target="11">0</span>+</div>
+      <p class="text-sm mt-1 opacity-70">lat doświadczenia</p>
+    </div>
+    <div class="reveal counter-col">
+      <div class="font-display font-mono text-4xl font-extrabold"><span class="counter" data-target="312">0</span></div>
+      <p class="text-sm mt-1 opacity-70">skończonych realizacji</p>
+    </div>
+    <div class="reveal counter-col">
+      <div class="font-display font-mono text-4xl font-extrabold"><span class="counter" data-target="146">0</span></div>
+      <p class="text-sm mt-1 opacity-70">opinii w Google</p>
+    </div>
+    <div class="reveal counter-col">
+      <div class="font-display font-mono text-4xl font-extrabold"><span class="counter" data-target="24">0</span> mc</div>
+      <p class="text-sm mt-1 opacity-70">gwarancji pisemnej</p>
+    </div>
+  </div>
+</div>
+
+<!-- O nas -->
+<div id="o-nas" class="max-w-6xl mx-auto px-6 py-20">
+  <div class="grid md:grid-cols-2 gap-12 items-center">
+    <img src="img/proces-remont-w-trakcie.webp" alt="Ekipa Remonty Renowa na budowie" class="rounded-2xl reveal" loading="lazy" width="640" height="480" style="aspect-ratio:4/3; object-fit:cover;">
+    <div class="reveal">
+      <span class="font-display font-semibold text-sm" style="color:var(--copper-deep);">O nas</span>
+      <h2 class="font-display text-4xl font-bold tracking-tight mt-2 mb-4">Stała ekipa, nie podwykonawcy z przypadku</h2>
+      <p class="text-base mb-4" style="color:var(--ink-soft);">Działamy na rynku lubelskim od 2015 roku. Pracujemy w stałym, kilkuosobowym składzie — to ta sama ekipa wchodzi na pomiar, co kończy odbiór.</p>
+      <p class="text-base" style="color:var(--ink-soft);">Przed każdym zleceniem dokładnie omawiamy zakres i koszty na piśmie, żeby uniknąć niedomówień w trakcie prac.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Kontakt -->
+<div id="kontakt" class="py-20" style="background: var(--bg-2); border-top:1px solid var(--line);">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-14 items-start">
+    <div class="reveal">
+      <span class="font-display font-semibold text-sm" style="color:var(--copper-deep);">Kontakt</span>
+      <h2 class="font-display text-4xl font-bold tracking-tight mt-2 mb-4">Porozmawiajmy o remoncie</h2>
+      <p class="text-base mb-8" style="color:var(--ink-soft);">Oddzwaniamy w ciągu 2 godzin roboczych i umawiamy bezpłatne oględziny.</p>
+      <div class="space-y-4">
+        <a href="tel:+48814005060" class="flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center" style="background:rgba(181,101,46,0.10); color:var(--copper-deep);"><i class="fa-solid fa-phone"></i></div>
+          <div><p class="text-xs" style="color:var(--ink-faint);">Telefon</p><p class="font-display font-semibold">+48 81 400 50 60</p></div>
+        </a>
+        <a href="mailto:kontakt@remontyrenowa.pl" class="flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center" style="background:rgba(181,101,46,0.10); color:var(--copper-deep);"><i class="fa-solid fa-envelope"></i></div>
+          <div><p class="text-xs" style="color:var(--ink-faint);">E-mail</p><p class="font-display font-semibold">kontakt@remontyrenowa.pl</p></div>
+        </a>
+        <div class="flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center" style="background:rgba(181,101,46,0.10); color:var(--copper-deep);"><i class="fa-solid fa-location-dot"></i></div>
+          <div><p class="text-xs" style="color:var(--ink-faint);">Biuro</p><p class="font-display font-semibold">ul. Spadochroniarzy 14, Lublin</p></div>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 text-xs flex flex-wrap gap-x-6 gap-y-1.5" style="border-top:1px solid var(--line); color:var(--ink-faint);">
+        <span>Remonty Renowa Sp. z o.o.</span><span>NIP 712-345-67-89</span><span>OC 200 000 zł</span>
+      </div>
+    </div>
+
+    <form class="reveal space-y-4 card p-7 rounded-2xl">
+      <input type="text" placeholder="Imię i nazwisko" class="field w-full rounded-xl px-5 py-3.5 text-sm">
+      <input type="tel" placeholder="Numer telefonu" class="field w-full rounded-xl px-5 py-3.5 text-sm">
+      <textarea placeholder="Opisz zakres prac (np. remont łazienki 6 m², Lublin Czechów)" rows="4" class="field w-full rounded-xl px-5 py-3.5 text-sm"></textarea>
+      <label class="flex items-start gap-3 text-xs" style="color:var(--ink-soft);">
+        <input type="checkbox" class="mt-1">
+        <span>Wyrażam zgodę na przetwarzanie danych osobowych w celu przygotowania wyceny, zgodnie z RODO.</span>
+      </label>
+      <button type="button" class="btn-primary w-full font-display font-semibold py-3.5 rounded-xl">Wyślij zapytanie o wycenę</button>
+    </form>
+  </div>
+</div>
+
+<footer class="py-8 text-center flex flex-col gap-y-3" style="border-top:1px solid var(--line);">
+  <div class="text-xs" style="color:var(--ink-faint);">
+    <a href="#uslugi" class="nav-link">Usługi</a> ·
+    <a href="#realizacje" class="nav-link">Realizacje</a> ·
+    <a href="#opinie" class="nav-link">Opinie</a> ·
+    <a href="#o-nas" class="nav-link">O nas</a> ·
+    <a href="#kontakt" class="nav-link">Kontakt</a>
+  </div>
+  <div class="text-xs" style="color:var(--ink-faint);">
+    © Remonty Renowa Sp. z o.o. · projekt portfolio, dane fikcyjne · Wszystkie prawa zastrzeżone.
+  </div>
+  <div class="text-xs" style="color:var(--ink-faint);">
+    Projekt &amp; wykonanie: <a href="https://www.magweb.pl" class="nav-link" target="_blank" rel="noopener">magweb.pl</a>
+  </div>
+</footer>
+
+<script>
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// animated counters
+const counters = document.querySelectorAll('.counter');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.target, 10);
+      const duration = 1200;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target);
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.4 });
+counters.forEach(c => counterObserver.observe(c));
+
+// scroll-spy: highlight current section in nav
+const navLinks = document.querySelectorAll('.nav-link');
+const sectionIds = [...new Set(Array.from(navLinks)
+  .map(link => link.getAttribute('href'))
+  .filter(href => href && href.startsWith('#') && href.length > 1))];
+const sections = sectionIds.map(id => document.querySelector(id)).filter(Boolean);
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const matchingLinks = document.querySelectorAll(`.nav-link[href="#${entry.target.id}"]`);
+    if (!matchingLinks.length) return;
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      matchingLinks.forEach(l => l.classList.add('active'));
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+sections.forEach(section => sectionObserver.observe(section));
+
+// mobile menu toggle
+const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+mobileMenuToggle.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.toggle('is-open');
+  mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+  mobileMenuIcon.classList.toggle('fa-bars', !isOpen);
+  mobileMenuIcon.classList.toggle('fa-xmark', isOpen);
+});
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.remove('is-open');
+    mobileMenuToggle.setAttribute('aria-expanded', 'false');
+    mobileMenuIcon.classList.add('fa-bars');
+    mobileMenuIcon.classList.remove('fa-xmark');
+  });
+});
+
+// scroll-hint arrows: step horizontal carousels (Usługi, Opinie) on mobile
+document.querySelectorAll('.scroll-hint[data-scroll-target]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const track = document.getElementById(btn.dataset.scrollTarget);
+    if (!track) return;
+    const card = track.firstElementChild;
+    const step = card ? card.getBoundingClientRect().width + 20 : track.clientWidth * 0.8;
+    track.scrollBy({ left: step * Number(btn.dataset.scrollDir), behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
