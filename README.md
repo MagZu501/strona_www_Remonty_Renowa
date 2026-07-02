@@ -6,7 +6,7 @@ Wizytówka firmy remontowej w Lublinie – responsywna strona statyczna (HTML5, 
 
 Remonty mieszkań, domów i łazienek — wycena w 48h, gwarancja na piśmie, harmonogram pod kontrolą.
 
-![Zrzut ekranu strony](img/remont.png)
+![Zrzut ekranu strony](img/remont.PNG)
 
 ---
 
