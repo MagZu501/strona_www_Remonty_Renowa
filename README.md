@@ -62,7 +62,7 @@ Remonty Renowa to pracownia remontowa specjalizująca się w kompleksowej realiz
 
 ---
 
-## 📞 Kontakt
+## 📞 Kontakt - Dane fikcyjne na potrzeby projektu do portfolio
 
 - **Telefon:** +48 81 400 50 60
 - **E-mail:** kontakt@remontyrenowa.pl
